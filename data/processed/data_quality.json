@@ -1,0 +1,32 @@
+{
+  "raw_rows": {
+    "train": 6241,
+    "test": 1759
+  },
+  "exact_duplicates_removed": 1,
+  "conflicting_label_rows_removed": 12,
+  "same_pair_both_splits_removed": 0,
+  "unique_resume_texts": 643,
+  "unique_resume_groups": 588,
+  "unique_jd_texts": 351,
+  "unique_jd_groups": 345,
+  "jd_groups_in_both_splits": 1,
+  "resume_groups_in_both_splits": 439,
+  "test_rows_dropped_for_jd_leak": 44,
+  "final_rows": {
+    "train": 6228,
+    "test": 1715
+  },
+  "final_label_counts": {
+    "train": {
+      "No Fit": 3136,
+      "Potential Fit": 1554,
+      "Good Fit": 1538
+    },
+    "test": {
+      "No Fit": 847,
+      "Potential Fit": 441,
+      "Good Fit": 427
+    }
+  }
+}
