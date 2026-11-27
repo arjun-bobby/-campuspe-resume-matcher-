@@ -1,0 +1,462 @@
+{
+  "test_comparison": [
+    {
+      "model": "B0 majority class",
+      "macro_f1": 0.1364,
+      "accuracy": 0.2571,
+      "macro_precision": 0.0857,
+      "macro_recall": 0.3333,
+      "n": 1715,
+      "argmax_macro_f1": 0.2204,
+      "cv_macro_f1": 0.2233,
+      "repeated_cv_macro_f1_cuts": null
+    },
+    {
+      "model": "B2 TF-IDF-cosine thresholds",
+      "macro_f1": 0.3685,
+      "accuracy": 0.4,
+      "macro_precision": 0.371,
+      "macro_recall": 0.3696,
+      "n": 1715,
+      "argmax_macro_f1": 0.3685,
+      "cv_macro_f1": 0.425,
+      "repeated_cv_macro_f1_cuts": null
+    },
+    {
+      "model": "M1 logreg C=0.01 cw=balanced",
+      "macro_f1": 0.4338,
+      "accuracy": 0.4612,
+      "macro_precision": 0.4372,
+      "macro_recall": 0.4369,
+      "roc_auc_ovr": 0.6535,
+      "log_loss": 1.0666,
+      "n": 1715,
+      "argmax_macro_f1": 0.4546,
+      "cv_macro_f1": 0.4613,
+      "repeated_cv_macro_f1_cuts": 0.4455
+    },
+    {
+      "model": "M1 logreg C=0.1 cw=balanced",
+      "macro_f1": 0.4401,
+      "accuracy": 0.47,
+      "macro_precision": 0.4419,
+      "macro_recall": 0.443,
+      "roc_auc_ovr": 0.6555,
+      "log_loss": 1.0782,
+      "n": 1715,
+      "argmax_macro_f1": 0.4623,
+      "cv_macro_f1": 0.457,
+      "repeated_cv_macro_f1_cuts": 0.4432
+    },
+    {
+      "model": "M2 lightgbm #24",
+      "macro_f1": 0.4565,
+      "accuracy": 0.4974,
+      "macro_precision": 0.4624,
+      "macro_recall": 0.4571,
+      "roc_auc_ovr": 0.7186,
+      "log_loss": 0.9266,
+      "n": 1715,
+      "argmax_macro_f1": 0.4779,
+      "cv_macro_f1": 0.4837,
+      "repeated_cv_macro_f1_cuts": 0.4776
+    },
+    {
+      "model": "M2 lightgbm #11",
+      "macro_f1": 0.4743,
+      "accuracy": 0.5254,
+      "macro_precision": 0.4792,
+      "macro_recall": 0.4731,
+      "roc_auc_ovr": 0.7227,
+      "log_loss": 0.9721,
+      "n": 1715,
+      "argmax_macro_f1": 0.473,
+      "cv_macro_f1": 0.4827,
+      "repeated_cv_macro_f1_cuts": 0.4848
+    },
+    {
+      "model": "M4 ordinal-lgbm #11 monotone=True",
+      "macro_f1": 0.4993,
+      "accuracy": 0.5499,
+      "macro_precision": 0.5029,
+      "macro_recall": 0.498,
+      "roc_auc_ovr": 0.7402,
+      "log_loss": 1.3685,
+      "n": 1715,
+      "argmax_macro_f1": 0.5093,
+      "cv_macro_f1": 0.4896,
+      "repeated_cv_macro_f1_cuts": 0.5067
+    },
+    {
+      "model": "M4 ordinal-lgbm #03 monotone=True",
+      "macro_f1": 0.4709,
+      "accuracy": 0.5236,
+      "macro_precision": 0.4868,
+      "macro_recall": 0.4736,
+      "roc_auc_ovr": 0.7251,
+      "log_loss": 1.1652,
+      "n": 1715,
+      "argmax_macro_f1": 0.4837,
+      "cv_macro_f1": 0.4808,
+      "repeated_cv_macro_f1_cuts": 0.4924
+    },
+    {
+      "model": "M3 mlp hidden=(64,) alpha=0.01",
+      "macro_f1": 0.4705,
+      "accuracy": 0.5108,
+      "macro_precision": 0.4795,
+      "macro_recall": 0.4708,
+      "roc_auc_ovr": 0.7207,
+      "log_loss": 0.9763,
+      "n": 1715,
+      "argmax_macro_f1": 0.4904,
+      "cv_macro_f1": 0.4706,
+      "repeated_cv_macro_f1_cuts": 0.4852
+    },
+    {
+      "model": "M3 mlp hidden=(64,) alpha=0.0001",
+      "macro_f1": 0.5044,
+      "accuracy": 0.5598,
+      "macro_precision": 0.5151,
+      "macro_recall": 0.5022,
+      "roc_auc_ovr": 0.7318,
+      "log_loss": 1.1537,
+      "n": 1715,
+      "argmax_macro_f1": 0.4941,
+      "cv_macro_f1": 0.4673,
+      "repeated_cv_macro_f1_cuts": 0.4899
+    },
+    {
+      "model": "M2 lightgbm #14",
+      "macro_f1": 0.4463,
+      "accuracy": 0.4781,
+      "macro_precision": 0.4547,
+      "macro_recall": 0.4452,
+      "roc_auc_ovr": 0.7095,
+      "log_loss": 0.9224,
+      "n": 1715,
+      "argmax_macro_f1": 0.4633,
+      "cv_macro_f1": 0.4809,
+      "repeated_cv_macro_f1_cuts": 0.466
+    }
+  ],
+  "final_model": {
+    "name": "M4 ordinal-lgbm #11 monotone=True",
+    "cuts": [
+      20.0,
+      51.0
+    ],
+    "macro_f1": 0.4993,
+    "accuracy": 0.5499,
+    "macro_precision": 0.5029,
+    "macro_recall": 0.498,
+    "roc_auc_ovr": 0.7402,
+    "log_loss": 1.3685,
+    "n": 1715
+  },
+  "classification_report": {
+    "Unsuitable": {
+      "precision": 0.7826649417852523,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7469135802469136,
+      "support": 847.0
+    },
+    "Partially Suitable": {
+      "precision": 0.3131115459882583,
+      "recall": 0.36281179138321995,
+      "f1-score": 0.33613445378151263,
+      "support": 441.0
+    },
+    "Suitable": {
+      "precision": 0.41299303944315546,
+      "recall": 0.4168618266978923,
+      "f1-score": 0.4149184149184149,
+      "support": 427.0
+    },
+    "accuracy": 0.5498542274052478,
+    "macro avg": {
+      "precision": 0.5029231757388887,
+      "recall": 0.4979864441222755,
+      "f1-score": 0.499322149648947,
+      "support": 1715.0
+    },
+    "weighted avg": {
+      "precision": 0.5698818806502378,
+      "recall": 0.5498542274052478,
+      "f1-score": 0.5586246412576945,
+      "support": 1715.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      605,
+      190,
+      52
+    ],
+    [
+      80,
+      160,
+      201
+    ],
+    [
+      88,
+      161,
+      178
+    ]
+  ],
+  "calibration": {
+    "Unsuitable": {
+      "mean_abs_gap_quantile_bins": 0.0993,
+      "brier": 0.1705
+    },
+    "Partially Suitable": {
+      "mean_abs_gap_quantile_bins": 0.1697,
+      "brier": 0.2195
+    },
+    "Suitable": {
+      "mean_abs_gap_quantile_bins": 0.1884,
+      "brier": 0.2205
+    }
+  },
+  "gap": {
+    "train_macro_f1_refit": 0.8949,
+    "cv_macro_f1": 0.5011,
+    "repeated_cv_macro_f1": 0.5067,
+    "test_macro_f1": 0.4993
+  },
+  "per_category": {
+    "jd_domain": {
+      "business": {
+        "n": 586,
+        "macro_f1": 0.4845,
+        "accuracy": 0.5358,
+        "share_suitable_true": 0.3157
+      },
+      "cloud": {
+        "n": 49,
+        "macro_f1": 0.4028,
+        "accuracy": 0.4694,
+        "share_suitable_true": 0.3469
+      },
+      "data": {
+        "n": 299,
+        "macro_f1": 0.4439,
+        "accuracy": 0.4783,
+        "share_suitable_true": 0.2609
+      },
+      "engineering": {
+        "n": 93,
+        "macro_f1": 0.4812,
+        "accuracy": 0.5376,
+        "share_suitable_true": 0.2473
+      },
+      "finance": {
+        "n": 198,
+        "macro_f1": 0.6022,
+        "accuracy": 0.7172,
+        "share_suitable_true": 0.1717
+      },
+      "software": {
+        "n": 490,
+        "macro_f1": 0.5075,
+        "accuracy": 0.5531,
+        "share_suitable_true": 0.1837
+      }
+    },
+    "resume_domain": {
+      "business": {
+        "n": 425,
+        "macro_f1": 0.4595,
+        "accuracy": 0.5224,
+        "share_suitable_true": 0.2424
+      },
+      "data": {
+        "n": 335,
+        "macro_f1": 0.4847,
+        "accuracy": 0.5642,
+        "share_suitable_true": 0.2209
+      },
+      "engineering": {
+        "n": 95,
+        "macro_f1": 0.4658,
+        "accuracy": 0.6,
+        "share_suitable_true": 0.1368
+      },
+      "finance": {
+        "n": 210,
+        "macro_f1": 0.549,
+        "accuracy": 0.6238,
+        "share_suitable_true": 0.2095
+      },
+      "software": {
+        "n": 645,
+        "macro_f1": 0.5085,
+        "accuracy": 0.5318,
+        "share_suitable_true": 0.2961
+      }
+    },
+    "same_family": {
+      "different job family": {
+        "n": 957,
+        "macro_f1": 0.5192,
+        "accuracy": 0.6238,
+        "share_suitable_true": 0.2236
+      },
+      "same job family": {
+        "n": 758,
+        "macro_f1": 0.4541,
+        "accuracy": 0.4565,
+        "share_suitable_true": 0.281
+      }
+    },
+    "jd_states_years": {
+      "JD no years": {
+        "n": 338,
+        "macro_f1": 0.4737,
+        "accuracy": 0.5266,
+        "share_suitable_true": 0.2337
+      },
+      "JD states years": {
+        "n": 1377,
+        "macro_f1": 0.5055,
+        "accuracy": 0.5556,
+        "share_suitable_true": 0.2527
+      }
+    },
+    "resume_years_known": {
+      "resume years missing": {
+        "n": 28,
+        "macro_f1": 0.5496,
+        "accuracy": 0.6071,
+        "share_suitable_true": 0.1786
+      },
+      "resume years parsed": {
+        "n": 1687,
+        "macro_f1": 0.4986,
+        "accuracy": 0.5489,
+        "share_suitable_true": 0.2501
+      }
+    },
+    "resume_degree_known": {
+      "resume degree found": {
+        "n": 1453,
+        "macro_f1": 0.4941,
+        "accuracy": 0.5492,
+        "share_suitable_true": 0.2471
+      },
+      "resume degree missing": {
+        "n": 262,
+        "macro_f1": 0.5255,
+        "accuracy": 0.5534,
+        "share_suitable_true": 0.2595
+      }
+    }
+  },
+  "cold_start": {
+    "held_out_resume_groups": 109,
+    "train_rows_after_removal": 4846,
+    "same_test_rows": 401,
+    "warm_model_macro_f1": 0.5386,
+    "cold_model_macro_f1": 0.4479,
+    "warm_auc": 0.7663,
+    "cold_auc": 0.6799
+  },
+  "synthetic": {
+    "n": 108,
+    "macro_f1": 0.7139,
+    "accuracy": 0.787,
+    "by_scenario": {
+      "missing_info": {
+        "accuracy": 1.0,
+        "mean_score": 80.0,
+        "pred_counts": {
+          "Suitable": 27
+        }
+      },
+      "partial": {
+        "accuracy": 0.2222,
+        "mean_score": 67.5,
+        "pred_counts": {
+          "Suitable": 21,
+          "Partially Suitable": 6
+        }
+      },
+      "strong": {
+        "accuracy": 1.0,
+        "mean_score": 93.5,
+        "pred_counts": {
+          "Suitable": 27
+        }
+      },
+      "weak": {
+        "accuracy": 0.9259,
+        "mean_score": 7.3,
+        "pred_counts": {
+          "Unsuitable": 25,
+          "Partially Suitable": 2
+        }
+      }
+    },
+    "by_role_mean_score": {
+      "Data Analyst": {
+        "missing_info": 84.8,
+        "partial": 79.2,
+        "strong": 94.2,
+        "weak": 4.2
+      },
+      "Frontend Engineer": {
+        "missing_info": 91.3,
+        "partial": 49.9,
+        "strong": 95.3,
+        "weak": 0.2
+      },
+      "LLM Application Engineer": {
+        "missing_info": 76.3,
+        "partial": 81.4,
+        "strong": 98.6,
+        "weak": 1.9
+      },
+      "Machine Learning Engineer": {
+        "missing_info": 88.4,
+        "partial": 71.7,
+        "strong": 92.5,
+        "weak": 21.6
+      },
+      "Mechanical Design Engineer": {
+        "missing_info": 75.0,
+        "partial": 73.7,
+        "strong": 92.8,
+        "weak": 6.1
+      },
+      "Python Backend Developer": {
+        "missing_info": 90.0,
+        "partial": 67.8,
+        "strong": 98.2,
+        "weak": 8.3
+      },
+      "Registered Nurse": {
+        "missing_info": 70.0,
+        "partial": 43.2,
+        "strong": 83.7,
+        "weak": 12.6
+      },
+      "Sales Executive": {
+        "missing_info": 90.1,
+        "partial": 60.9,
+        "strong": 94.6,
+        "weak": 9.3
+      },
+      "Staff Accountant": {
+        "missing_info": 53.6,
+        "partial": 79.6,
+        "strong": 91.5,
+        "weak": 1.2
+      }
+    },
+    "missing_info_reported_as_not_stated": {
+      "experience": 1.0,
+      "qualification": 1.0
+    },
+    "mean_latency_seconds_per_predict": 0.073
+  }
+}

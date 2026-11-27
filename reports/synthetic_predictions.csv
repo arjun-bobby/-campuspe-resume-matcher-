@@ -1,0 +1,109 @@
+case_id,role,domain,scenario,label,pred,score,exp_status,qual_status
+Python_Backe_strong_0,Python Backend Developer,software,strong,Suitable,Suitable,97.8,meets,meets
+Python_Backe_partial_0,Python Backend Developer,software,partial,Partially Suitable,Suitable,79.5,meets,meets
+Python_Backe_weak_0,Python Backend Developer,software,weak,Unsuitable,Unsuitable,5.3,meets,meets
+Python_Backe_missing_info_0,Python Backend Developer,software,missing_info,Suitable,Suitable,89.3,not_stated,not_stated
+Python_Backe_strong_1,Python Backend Developer,software,strong,Suitable,Suitable,99.1,meets,meets
+Python_Backe_partial_1,Python Backend Developer,software,partial,Partially Suitable,Suitable,87.4,meets,meets
+Python_Backe_weak_1,Python Backend Developer,software,weak,Unsuitable,Unsuitable,5.1,meets,meets
+Python_Backe_missing_info_1,Python Backend Developer,software,missing_info,Suitable,Suitable,89.2,not_stated,not_stated
+Python_Backe_strong_2,Python Backend Developer,software,strong,Suitable,Suitable,97.8,meets,meets
+Python_Backe_partial_2,Python Backend Developer,software,partial,Partially Suitable,Partially Suitable,36.6,confirmed_mismatch,meets
+Python_Backe_weak_2,Python Backend Developer,software,weak,Unsuitable,Unsuitable,14.6,meets,meets
+Python_Backe_missing_info_2,Python Backend Developer,software,missing_info,Suitable,Suitable,91.5,not_stated,not_stated
+Data_Analyst_strong_0,Data Analyst,data,strong,Suitable,Suitable,90.4,meets,meets
+Data_Analyst_partial_0,Data Analyst,data,partial,Partially Suitable,Partially Suitable,45.0,meets,meets
+Data_Analyst_weak_0,Data Analyst,data,weak,Unsuitable,Unsuitable,3.6,meets,meets
+Data_Analyst_missing_info_0,Data Analyst,data,missing_info,Suitable,Suitable,81.6,not_stated,not_stated
+Data_Analyst_strong_1,Data Analyst,data,strong,Suitable,Suitable,98.1,meets,meets
+Data_Analyst_partial_1,Data Analyst,data,partial,Partially Suitable,Suitable,95.3,not_stated,meets
+Data_Analyst_weak_1,Data Analyst,data,weak,Unsuitable,Unsuitable,4.1,meets,meets
+Data_Analyst_missing_info_1,Data Analyst,data,missing_info,Suitable,Suitable,87.8,not_stated,not_stated
+Data_Analyst_strong_2,Data Analyst,data,strong,Suitable,Suitable,94.1,meets,meets
+Data_Analyst_partial_2,Data Analyst,data,partial,Partially Suitable,Suitable,97.2,not_stated,meets
+Data_Analyst_weak_2,Data Analyst,data,weak,Unsuitable,Unsuitable,4.9,meets,meets
+Data_Analyst_missing_info_2,Data Analyst,data,missing_info,Suitable,Suitable,85.1,not_stated,not_stated
+Staff_Accoun_strong_0,Staff Accountant,finance,strong,Suitable,Suitable,93.1,meets,meets
+Staff_Accoun_partial_0,Staff Accountant,finance,partial,Partially Suitable,Suitable,64.6,confirmed_mismatch,meets
+Staff_Accoun_weak_0,Staff Accountant,finance,weak,Unsuitable,Unsuitable,1.5,meets,meets
+Staff_Accoun_missing_info_0,Staff Accountant,finance,missing_info,Suitable,Suitable,54.1,not_stated,not_stated
+Staff_Accoun_strong_1,Staff Accountant,finance,strong,Suitable,Suitable,92.0,meets,meets
+Staff_Accoun_partial_1,Staff Accountant,finance,partial,Partially Suitable,Suitable,91.7,meets,meets
+Staff_Accoun_weak_1,Staff Accountant,finance,weak,Unsuitable,Unsuitable,1.6,meets,meets
+Staff_Accoun_missing_info_1,Staff Accountant,finance,missing_info,Suitable,Suitable,53.8,not_stated,not_stated
+Staff_Accoun_strong_2,Staff Accountant,finance,strong,Suitable,Suitable,89.4,meets,meets
+Staff_Accoun_partial_2,Staff Accountant,finance,partial,Partially Suitable,Suitable,82.6,meets,meets
+Staff_Accoun_weak_2,Staff Accountant,finance,weak,Unsuitable,Unsuitable,0.5,meets,meets
+Staff_Accoun_missing_info_2,Staff Accountant,finance,missing_info,Suitable,Suitable,52.9,not_stated,not_stated
+Frontend_Eng_strong_0,Frontend Engineer,software,strong,Suitable,Suitable,95.2,meets,meets
+Frontend_Eng_partial_0,Frontend Engineer,software,partial,Partially Suitable,Suitable,81.0,meets,meets
+Frontend_Eng_weak_0,Frontend Engineer,software,weak,Unsuitable,Unsuitable,0.2,meets,meets
+Frontend_Eng_missing_info_0,Frontend Engineer,software,missing_info,Suitable,Suitable,91.7,not_stated,not_stated
+Frontend_Eng_strong_1,Frontend Engineer,software,strong,Suitable,Suitable,95.5,meets,meets
+Frontend_Eng_partial_1,Frontend Engineer,software,partial,Partially Suitable,Partially Suitable,36.0,confirmed_mismatch,meets
+Frontend_Eng_weak_1,Frontend Engineer,software,weak,Unsuitable,Unsuitable,0.3,meets,meets
+Frontend_Eng_missing_info_1,Frontend Engineer,software,missing_info,Suitable,Suitable,91.7,not_stated,not_stated
+Frontend_Eng_strong_2,Frontend Engineer,software,strong,Suitable,Suitable,95.2,meets,meets
+Frontend_Eng_partial_2,Frontend Engineer,software,partial,Partially Suitable,Partially Suitable,32.6,confirmed_mismatch,meets
+Frontend_Eng_weak_2,Frontend Engineer,software,weak,Unsuitable,Unsuitable,0.2,meets,meets
+Frontend_Eng_missing_info_2,Frontend Engineer,software,missing_info,Suitable,Suitable,90.6,not_stated,not_stated
+Machine_Lear_strong_0,Machine Learning Engineer,data,strong,Suitable,Suitable,94.2,meets,meets
+Machine_Lear_partial_0,Machine Learning Engineer,data,partial,Partially Suitable,Suitable,91.1,not_stated,meets
+Machine_Lear_weak_0,Machine Learning Engineer,data,weak,Unsuitable,Partially Suitable,24.2,meets,meets
+Machine_Lear_missing_info_0,Machine Learning Engineer,data,missing_info,Suitable,Suitable,89.3,not_stated,not_stated
+Machine_Lear_strong_1,Machine Learning Engineer,data,strong,Suitable,Suitable,93.8,meets,meets
+Machine_Lear_partial_1,Machine Learning Engineer,data,partial,Partially Suitable,Partially Suitable,32.9,meets,meets
+Machine_Lear_weak_1,Machine Learning Engineer,data,weak,Unsuitable,Unsuitable,19.5,meets,meets
+Machine_Lear_missing_info_1,Machine Learning Engineer,data,missing_info,Suitable,Suitable,87.9,not_stated,not_stated
+Machine_Lear_strong_2,Machine Learning Engineer,data,strong,Suitable,Suitable,89.6,meets,meets
+Machine_Lear_partial_2,Machine Learning Engineer,data,partial,Partially Suitable,Suitable,91.0,not_stated,meets
+Machine_Lear_weak_2,Machine Learning Engineer,data,weak,Unsuitable,Partially Suitable,21.2,meets,meets
+Machine_Lear_missing_info_2,Machine Learning Engineer,data,missing_info,Suitable,Suitable,87.9,not_stated,not_stated
+Registered_N_strong_0,Registered Nurse,healthcare,strong,Suitable,Suitable,71.7,meets,meets
+Registered_N_partial_0,Registered Nurse,healthcare,partial,Partially Suitable,Suitable,52.1,meets,meets
+Registered_N_weak_0,Registered Nurse,healthcare,weak,Unsuitable,Unsuitable,12.1,meets,meets
+Registered_N_missing_info_0,Registered Nurse,healthcare,missing_info,Suitable,Suitable,68.9,not_stated,not_stated
+Registered_N_strong_1,Registered Nurse,healthcare,strong,Suitable,Suitable,88.2,meets,meets
+Registered_N_partial_1,Registered Nurse,healthcare,partial,Partially Suitable,Suitable,52.0,meets,meets
+Registered_N_weak_1,Registered Nurse,healthcare,weak,Unsuitable,Unsuitable,8.2,meets,meets
+Registered_N_missing_info_1,Registered Nurse,healthcare,missing_info,Suitable,Suitable,67.2,not_stated,not_stated
+Registered_N_strong_2,Registered Nurse,healthcare,strong,Suitable,Suitable,91.3,meets,meets
+Registered_N_partial_2,Registered Nurse,healthcare,partial,Partially Suitable,Partially Suitable,25.4,confirmed_mismatch,meets
+Registered_N_weak_2,Registered Nurse,healthcare,weak,Unsuitable,Unsuitable,17.6,meets,meets
+Registered_N_missing_info_2,Registered Nurse,healthcare,missing_info,Suitable,Suitable,73.9,not_stated,not_stated
+Sales_Execut_strong_0,Sales Executive,business,strong,Suitable,Suitable,93.9,meets,meets
+Sales_Execut_partial_0,Sales Executive,business,partial,Partially Suitable,Suitable,57.9,meets,meets
+Sales_Execut_weak_0,Sales Executive,business,weak,Unsuitable,Unsuitable,6.2,meets,meets
+Sales_Execut_missing_info_0,Sales Executive,business,missing_info,Suitable,Suitable,90.0,not_stated,not_stated
+Sales_Execut_strong_1,Sales Executive,business,strong,Suitable,Suitable,95.2,meets,meets
+Sales_Execut_partial_1,Sales Executive,business,partial,Partially Suitable,Suitable,62.4,meets,meets
+Sales_Execut_weak_1,Sales Executive,business,weak,Unsuitable,Unsuitable,10.2,meets,meets
+Sales_Execut_missing_info_1,Sales Executive,business,missing_info,Suitable,Suitable,90.2,not_stated,not_stated
+Sales_Execut_strong_2,Sales Executive,business,strong,Suitable,Suitable,94.8,meets,meets
+Sales_Execut_partial_2,Sales Executive,business,partial,Partially Suitable,Suitable,62.4,meets,meets
+Sales_Execut_weak_2,Sales Executive,business,weak,Unsuitable,Unsuitable,11.6,meets,meets
+Sales_Execut_missing_info_2,Sales Executive,business,missing_info,Suitable,Suitable,90.2,not_stated,not_stated
+Mechanical_D_strong_0,Mechanical Design Engineer,engineering,strong,Suitable,Suitable,93.2,meets,meets
+Mechanical_D_partial_0,Mechanical Design Engineer,engineering,partial,Partially Suitable,Suitable,81.8,meets,meets
+Mechanical_D_weak_0,Mechanical Design Engineer,engineering,weak,Unsuitable,Unsuitable,3.0,meets,meets
+Mechanical_D_missing_info_0,Mechanical Design Engineer,engineering,missing_info,Suitable,Suitable,76.7,not_stated,not_stated
+Mechanical_D_strong_1,Mechanical Design Engineer,engineering,strong,Suitable,Suitable,92.1,meets,meets
+Mechanical_D_partial_1,Mechanical Design Engineer,engineering,partial,Partially Suitable,Suitable,79.9,meets,meets
+Mechanical_D_weak_1,Mechanical Design Engineer,engineering,weak,Unsuitable,Unsuitable,4.9,meets,meets
+Mechanical_D_missing_info_1,Mechanical Design Engineer,engineering,missing_info,Suitable,Suitable,69.8,not_stated,not_stated
+Mechanical_D_strong_2,Mechanical Design Engineer,engineering,strong,Suitable,Suitable,93.2,meets,meets
+Mechanical_D_partial_2,Mechanical Design Engineer,engineering,partial,Partially Suitable,Suitable,59.4,confirmed_mismatch,meets
+Mechanical_D_weak_2,Mechanical Design Engineer,engineering,weak,Unsuitable,Unsuitable,10.3,meets,meets
+Mechanical_D_missing_info_2,Mechanical Design Engineer,engineering,missing_info,Suitable,Suitable,78.6,not_stated,not_stated
+LLM_Applicat_strong_0,LLM Application Engineer,software,strong,Suitable,Suitable,98.0,meets,meets
+LLM_Applicat_partial_0,LLM Application Engineer,software,partial,Partially Suitable,Suitable,79.6,meets,meets
+LLM_Applicat_weak_0,LLM Application Engineer,software,weak,Unsuitable,Unsuitable,2.4,meets,meets
+LLM_Applicat_missing_info_0,LLM Application Engineer,software,missing_info,Suitable,Suitable,75.2,not_stated,not_stated
+LLM_Applicat_strong_1,LLM Application Engineer,software,strong,Suitable,Suitable,98.9,meets,meets
+LLM_Applicat_partial_1,LLM Application Engineer,software,partial,Partially Suitable,Suitable,82.3,not_stated,meets
+LLM_Applicat_weak_1,LLM Application Engineer,software,weak,Unsuitable,Unsuitable,1.0,meets,meets
+LLM_Applicat_missing_info_1,LLM Application Engineer,software,missing_info,Suitable,Suitable,75.2,not_stated,not_stated
+LLM_Applicat_strong_2,LLM Application Engineer,software,strong,Suitable,Suitable,98.9,meets,meets
+LLM_Applicat_partial_2,LLM Application Engineer,software,partial,Partially Suitable,Suitable,82.3,not_stated,meets
+LLM_Applicat_weak_2,LLM Application Engineer,software,weak,Unsuitable,Unsuitable,2.3,meets,meets
+LLM_Applicat_missing_info_2,LLM Application Engineer,software,missing_info,Suitable,Suitable,78.6,not_stated,not_stated
