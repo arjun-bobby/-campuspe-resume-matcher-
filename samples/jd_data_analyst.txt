@@ -1,0 +1,7 @@
+Data Analyst
+Requirements:
+- 2+ years of experience in data analysis
+- Strong SQL and Excel skills
+- Experience with Power BI or Tableau dashboards
+- Bachelor's degree required
+Preferred: Python is a plus.
