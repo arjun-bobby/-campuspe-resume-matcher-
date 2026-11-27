@@ -1,0 +1,83 @@
+[
+  {
+    "name": "M1 logreg C=0.01 cw=balanced",
+    "family": "logreg",
+    "macro_f1_mean": 0.4626,
+    "macro_f1_std": 0.0074,
+    "macro_f1_score_cuts_mean": 0.4455,
+    "auc_mean": 0.6732,
+    "gap_mean": 0.0593
+  },
+  {
+    "name": "M1 logreg C=0.1 cw=balanced",
+    "family": "logreg",
+    "macro_f1_mean": 0.46,
+    "macro_f1_std": 0.0075,
+    "macro_f1_score_cuts_mean": 0.4432,
+    "auc_mean": 0.6698,
+    "gap_mean": 0.0633
+  },
+  {
+    "name": "M2 lightgbm #24",
+    "family": "lightgbm",
+    "macro_f1_mean": 0.4893,
+    "macro_f1_std": 0.0082,
+    "macro_f1_score_cuts_mean": 0.4776,
+    "auc_mean": 0.7151,
+    "gap_mean": 0.412
+  },
+  {
+    "name": "M2 lightgbm #11",
+    "family": "lightgbm",
+    "macro_f1_mean": 0.4915,
+    "macro_f1_std": 0.0094,
+    "macro_f1_score_cuts_mean": 0.4848,
+    "auc_mean": 0.7215,
+    "gap_mean": 0.5044
+  },
+  {
+    "name": "M4 ordinal-lgbm #11 monotone=True",
+    "family": "ordinal_lgbm",
+    "macro_f1_mean": 0.5,
+    "macro_f1_std": 0.0151,
+    "macro_f1_score_cuts_mean": 0.5067,
+    "auc_mean": 0.725,
+    "gap_mean": 0.4907
+  },
+  {
+    "name": "M4 ordinal-lgbm #03 monotone=True",
+    "family": "ordinal_lgbm",
+    "macro_f1_mean": 0.4944,
+    "macro_f1_std": 0.0149,
+    "macro_f1_score_cuts_mean": 0.4924,
+    "auc_mean": 0.7195,
+    "gap_mean": 0.39
+  },
+  {
+    "name": "M3 mlp hidden=(64,) alpha=0.01",
+    "family": "mlp_hybrid",
+    "macro_f1_mean": 0.4831,
+    "macro_f1_std": 0.0122,
+    "macro_f1_score_cuts_mean": 0.4852,
+    "auc_mean": 0.7122,
+    "gap_mean": 0.3299
+  },
+  {
+    "name": "M3 mlp hidden=(64,) alpha=0.0001",
+    "family": "mlp_hybrid",
+    "macro_f1_mean": 0.4889,
+    "macro_f1_std": 0.0106,
+    "macro_f1_score_cuts_mean": 0.4899,
+    "auc_mean": 0.7141,
+    "gap_mean": 0.3412
+  },
+  {
+    "name": "M2 lightgbm #14",
+    "family": "lightgbm",
+    "macro_f1_mean": 0.4796,
+    "macro_f1_std": 0.0085,
+    "macro_f1_score_cuts_mean": 0.466,
+    "auc_mean": 0.7063,
+    "gap_mean": 0.2814
+  }
+]
