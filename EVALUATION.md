@@ -20,7 +20,9 @@ Final model: ordinal LightGBM #11 with monotone constraints, trained on the 6,22
 | Partially Suitable | 0.313 | 0.363 | 0.336 | 441 |
 | Suitable | 0.413 | 0.417 | 0.415 | 427 |
 
-Confusion matrix (rows = true, columns = predicted: Unsuitable / Partial / Suitable), from `eval_confusion_matrix.png`:
+Confusion matrix (rows = true, columns = predicted: Unsuitable / Partial / Suitable):
+
+![confusion matrix](reports/figures/eval_confusion_matrix.png)
 
 ```
 Unsuitable   605  190   52
@@ -49,7 +51,11 @@ The model is good at separating **Unsuitable from the rest**: only 52 of 847 Uns
   and AUC from 0.7663 to 0.6799. **Part of the official test score comes from having seen the same resumes with other JDs.**
   0.45 is the more realistic expectation for CampusPe's hidden data, where both sides are new.
 
-## 3. Calibration (`eval_roc_calibration.png`)
+## 3. Calibration
+
+![ROC and calibration](reports/figures/eval_roc_calibration.png)
+
+![score distribution](reports/figures/eval_score_distribution.png)
 
 | class | mean \|observed − predicted\| (10 quantile bins) | Brier |
 |---|---|---|

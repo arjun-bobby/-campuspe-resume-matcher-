@@ -1,11 +1,33 @@
 # CampusPe AI/ML assignment: resume to job-description suitability
 
-`predict(resume, job_description)` returns a 0–100 match score, a label (Suitable / Partially Suitable / Unsuitable),
-matched skills, missing mandatory requirements, experience and qualification assessments, and an explanation.
-It is a learned model: an ordinal LightGBM with monotone constraints over engineered features (skills, experience,
-education, job family, TF-IDF and MiniLM-embedding similarity). It runs fully locally, with no paid APIs and no LLM calls.
+**Problem.** Given a resume and a job description (JD) as plain text, estimate how suitable the candidate is. The output is a
+0–100 score, a label (Suitable / Partially Suitable / Unsuitable), the matched skills, missing mandatory requirements,
+experience and qualification assessments, and an explanation. The model must stay reliable on profiles and JDs it has never seen.
 
-## Results at a glance (all numbers come from runs in this repo)
+**Approach.** Rule-based parsers turn both texts into explainable signals: skills, mandatory vs preferred requirements, years of
+experience, degree level and job family. These are combined with TF-IDF and local MiniLM-embedding similarity. An
+**ordinal LightGBM with monotone constraints**, trained on 6,228 public labelled pairs and validated with splits grouped by JD,
+makes the decision. Everything runs locally: no paid APIs and no LLM calls.
+
+## Contents
+
+1. [Results summary](#results-summary)
+2. [Where each assignment requirement is answered](#where-each-assignment-requirement-is-answered)
+3. [Setup (Linux / macOS / Windows)](#setup)
+4. [Use it: `predict()` and the UI](#use-it)
+5. [Output fields and what the score means](#output-fields-and-what-the-score-means)
+6. [Robustness and determinism](#robustness-and-determinism)
+7. [Performance: latency and memory](#performance-latency-and-memory)
+8. [How evaluators can batch-test](#how-evaluators-can-batch-test)
+9. [Reproduce everything](#reproduce-everything)
+10. [Project layout](#project-layout)
+11. [Assumptions](#assumptions)
+12. [Limitations](#limitations)
+13. [AI-usage disclosure](#ai-usage-disclosure)
+
+## Results summary
+
+All numbers come from runs in this repo (`reports/evaluation.json`, `reports/repeated_cv.json`).
 
 | | macro-F1 | accuracy | ROC-AUC |
 |---|---|---|---|
@@ -19,28 +41,56 @@ education, job family, TF-IDF and MiniLM-embedding similarity). It runs fully lo
 | Final, cold start (resume *and* JD unseen, 401 pairs) | 0.448 | – | 0.680 |
 | Synthetic stress test (108 hand-built pairs, via `predict()`) | 0.714 | 0.787 | – |
 
-These are modest numbers, and the docs explain why: the labels are noisy and JD-dependent, and Partial vs Suitable is
-nearly indistinguishable in the data. The leakage-prone random split would have reported 0.695 instead of 0.48 for the same model.
+Key takeaways:
+- These are modest numbers, and the docs explain why. The labels are noisy and depend on the JD: 59 % of JDs rate no candidate
+  Suitable. Partial vs Suitable is nearly indistinguishable in the data.
+- **Leakage matters more than the choice of model.** A random row split reports 0.695 macro-F1 for the same model. The JD-grouped split gives 0.48.
+- Unsuitable is separated well (F1 0.747). Of 847 Unsuitable test pairs, only 52 are called Suitable.
+- Missing information is reported as `not_stated`, never as a mismatch. This held for all 27 synthetic missing-info cases.
+- Warm latency is about 0.07 s per prediction on CPU (p95 0.11 s). The first call takes about 5.5 s because it loads the models ([details](#performance-latency-and-memory)).
 
-| Document | Contents |
+| Leakage check (EDA F7) | Experience is non-linear (EDA F3) | Test confusion matrix |
+|---|---|---|
+| ![leakage](reports/figures/f7_leakage_split.png) | ![experience](reports/figures/f3_experience_misleading.png) | ![confusion](reports/figures/eval_confusion_matrix.png) |
+
+## Where each assignment requirement is answered
+
+| Assignment section | Where |
 |---|---|
-| [DATA.md](DATA.md) | sources, licences, labels, data-quality fixes, splits and leakage, biases, synthetic generator |
-| [reports/EDA.md](reports/EDA.md) | 7 findings with charts in `reports/figures/` |
-| [EXPERIMENTS.md](EXPERIMENTS.md) | experiment log: 3 rounds, 76 CV runs, ablations, repeated CV, model selection |
-| [EVALUATION.md](EVALUATION.md) | test metrics, confusion matrix, calibration, per-category results, cold start, 7 analysed errors, stress test |
-| [CRITICAL_THINKING.md](CRITICAL_THINKING.md) | answers to the 6 questions, with evidence |
+| A. Research and dataset preparation: sources, labels, assumptions, biases, data-quality fixes | [DATA.md](DATA.md) |
+| B. Data analysis: 7 findings with charts, including misleading correlations and leakage | [reports/EDA.md](reports/EDA.md), [reports/figures/](reports/figures/) |
+| C. Preprocessing and features: parsing, missing values, leakage prevention, justification | [DATA.md §3–4](DATA.md), [EXPERIMENTS.md](EXPERIMENTS.md), code in [matcher/](matcher/) |
+| D. Modelling: 4 baselines + 4 model families, tuning, ablations, repeated CV, final selection | [EXPERIMENTS.md](EXPERIMENTS.md), [reports/experiments_table.md](reports/experiments_table.md) |
+| E. Evaluation: F1, precision, recall, AUC, calibration, train/CV/test gap, per-category results, cold start, **7 analysed errors**, improvements | [EVALUATION.md](EVALUATION.md), [reports/error_cases.md](reports/error_cases.md) |
+| 3. Input/output, score meaning, missing vs mismatch, `predict()`, basic UI | [below](#use-it), [matcher/inference.py](matcher/inference.py), [app.py](app.py) |
+| 4. Critical thinking: the 6 questions | [CRITICAL_THINKING.md](CRITICAL_THINKING.md) |
+| 5. Unseen inputs without retraining | committed artefact [models/model.joblib](models/model.joblib), [CRITICAL_THINKING.md §4](CRITICAL_THINKING.md) |
+| 6–7. Reproducibility, trained model, dependencies, assumptions, limitations, AI disclosure | this README, [requirements.txt](requirements.txt), [run_all.sh](run_all.sh) |
 
 ## Setup
 
-Requires Python 3.13 (tested with 3.13.5) on Linux or macOS, CPU only.
+**Requires Python 3.12 or newer** (64-bit, CPU only). Python 3.11 will not work, because the pinned `numpy==2.5.5` needs Python 3.12+.
+Tested with Python 3.12.16 and 3.13.5 on Linux, and Python 3.12 on Windows.
+
+Linux / macOS:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv          # or any python >= 3.12
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The trained model `models/model.joblib` (about 8 MB) is committed, so **no training is needed to use `predict()` or the UI**. On first use,
-the free embedding model `sentence-transformers/all-MiniLM-L6-v2` (about 90 MB) downloads from the Hugging Face Hub and is cached. After that it loads offline.
+Windows (PowerShell):
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+The first install downloads about 1 GB (the CPU build of PyTorch, plus LightGBM, Streamlit and so on). The trained model `models/model.joblib`
+(about 8 MB) is committed, so **no training is needed to use `predict()` or the UI**. On first use, the free embedding model
+`sentence-transformers/all-MiniLM-L6-v2` (about 90 MB) downloads once from the Hugging Face Hub and is cached. After that it loads offline.
 
 ## Use it
 
@@ -50,13 +100,19 @@ out = predict(resume_text, job_description_text)   # JSON-serialisable dict
 print(out["score"], out["label"], out["missing_mandatory_requirements"])
 ```
 
-**UI (Streamlit):** upload a PDF or TXT resume, or paste the text, then paste the JD and click Evaluate.
+Quick check with the bundled samples:
 
 ```bash
-streamlit run app.py            # opens http://localhost:8501
+python -c "from matcher import predict; print(predict(open('samples/resume_good_data_analyst.txt').read(), open('samples/jd_data_analyst.txt').read())['label'])"
 ```
 
-Sample inputs are in `samples/`. Tests: `python -m pytest -q tests/`.
+**UI (Streamlit):** upload a PDF or TXT resume, or paste the text, then paste the JD and click **Evaluate**.
+
+```bash
+streamlit run app.py            # opens http://localhost:8501  (same command on Windows, inside the activated venv)
+```
+
+Sample inputs are in [samples/](samples/). Tests: `python -m pytest -q tests/` (8 tests: output contract, missing vs mismatch, odd inputs, determinism).
 
 ### Output fields and what the score means
 
@@ -75,17 +131,83 @@ Sample inputs are in `samples/`. Tests: `python -m pytest -q tests/`.
   `not_stated` or `not_required`) and a one-line summary. Heavy over-qualification is flagged.
 - `explanation`: a summary sentence, the top positive and negative factors (TreeSHAP), information gaps, warnings (for example very short
   input or no recognised skills) and a confidence level.
+- `input_valid`: `False` when the resume or the JD contains no letters at all (empty, whitespace, digits or symbols only). The output
+  is then still a valid dict: score 0, label Unsuitable, `confidence: low` and an `Insufficient input: ...` note. It is not a real prediction.
+
+## Robustness and determinism
+
+`predict()` is built not to crash on unexpected input. Before any parsing, every input is sanitised:
+- `None` becomes `""`, `bytes` are decoded as UTF-8 (invalid bytes replaced), and any other type goes through `str()`.
+- Control characters are stripped. Unicode (accents, emoji, Devanagari, CJK) is kept.
+- Input longer than 40,000 characters is truncated, with a warning. Before this cap, a 1 MB resume took about 8 s.
+- When fewer than half of the letters are Latin, a warning says the text may not be English, because the parsers and taxonomy are English-only.
+- Empty or letter-free input returns the `input_valid: False` result described above, instead of a misleading score.
+
+`tests/test_predict.py` runs 12 odd-input cases through `predict()` and checks each returns a complete, JSON-serialisable dict:
+empty, whitespace, one word, digits only, symbols, emoji, Hindi, Chinese, a resume with no sections, a ~1 MB resume, `None` and bytes.
+
+**Determinism.** Inference has no randomness: the embedding model runs in eval mode and the LightGBM predictions are fixed. The same
+inputs give a byte-identical output. A test checks this within one process. Hashing the JSON output of two separate Python processes
+gave the same SHA-256.
+
+## Performance: latency and memory
+
+Measured with `python scripts/benchmark.py` (output in [reports/benchmark.json](reports/benchmark.json)) on Linux x86-64, 8 CPUs,
+Python 3.13.5, CPU only, with the embedding model already cached on disk:
+
+| Measure | Value |
+|---|---|
+| `import matcher` | 0.01 s (models load lazily) |
+| Cold: first `predict()` in a new process (loads MiniLM + LightGBM) | 5.5 s |
+| Warm: mean / median / p95 over 324 calls | 0.068 s / 0.048 s / 0.107 s |
+| One 25,000-character resume (warm) | 0.34 s |
+| Peak memory (RSS) after first call / after the whole benchmark | 600 MB / 728 MB |
+| Model artefact on disk | 8.3 MB (plus about 90 MB for MiniLM in the Hugging Face cache) |
+
+Times depend on the machine. Peak RSS is read with Python's `resource` module, which does not exist on Windows, so it is reported as `null` there.
+
+## How evaluators can batch-test
+
+Score a CSV of pairs with the included script. The script prints macro-F1 and accuracy when the CSV also has a `label` column
+(Suitable / Partially Suitable / Unsuitable).
+
+```bash
+python scripts/batch_predict.py my_pairs.csv predictions.csv --resume-col resume --jd-col job_description
+# example with the bundled stress-test cases:
+python scripts/batch_predict.py data/synthetic/stress_cases.csv predictions.csv --jd-col jd
+# -> 108 pairs scored in 10.1s ... macro-F1 0.7139  accuracy 0.7870
+```
+
+Or loop over `predict()` directly:
+
+```python
+import pandas as pd
+from matcher import predict
+
+df = pd.read_csv("my_pairs.csv")                        # columns: resume, job_description
+outs = [predict(r, j) for r, j in zip(df["resume"], df["job_description"])]
+df["score"] = [o["score"] for o in outs]
+df["label_pred"] = [o["label"] for o in outs]
+df["missing_mandatory"] = ["; ".join(m["requirement"] for m in o["missing_mandatory_requirements"]) for o in outs]
+df.to_csv("predictions.csv", index=False)
+```
 
 ## Reproduce everything
 
 ```bash
-./run_all.sh     # about 20-25 min on 8 CPU cores
+./run_all.sh     # about 25 min on 8 CPU cores
 ```
 
 This downloads the data (with a SHA-256 check), cleans it, builds features, runs EDA and all experiments, runs repeated CV, selects and
 saves the final model, then evaluates it and runs the tests. Seeds are fixed at 42, and library versions are pinned in `requirements.txt`.
 `reports/round1_v1_features/` and `reports/round2_v2_features/` are the logs of the two earlier rounds, made with earlier
 feature and taxonomy versions as described in EXPERIMENTS.md. `run_all.sh` regenerates round 3, which is the final round.
+
+**Verified from a clean clone.** I cloned the repo into a temporary folder, created a fresh venv, installed `requirements.txt` and ran
+`./run_all.sh` end to end. All tests passed, and the data-quality, EDA and test-set numbers (every row of `test_comparison` in
+`reports/evaluation.json`) came out identical. The only differences were in the fourth decimal: repeated-CV macro-F1 of the final model
+was 0.5068 vs 0.5067, and one non-selected LightGBM config moved by 0.0001. They come from multi-threaded LightGBM floating-point summation
+order and do not change any decision. The retrained `model.joblib` is not byte-identical, but its test predictions are the same.
 
 ## Project layout
 
@@ -100,11 +222,13 @@ matcher/            importable package
   models.py         baselines, LogReg, LightGBM, ordinal LightGBM, MLP, score -> label
   inference.py      predict() and the output contract
 scripts/            download_data, prepare_data, featurize, eda, train, repeated_cv, finalize, evaluate
+  batch_predict.py  score a CSV of resume/JD pairs (for evaluators)
+  benchmark.py      latency and memory measurement -> reports/benchmark.json
 data/synthetic/     stress-test generator and its 108 cases (data/raw and data/processed are git-ignored)
 models/model.joblib final artefact (featuriser + model + cut-offs)
 reports/            EDA.md, figures/, experiments*.json/md, repeated_cv.json, evaluation.json, error_cases.md
 app.py              Streamlit UI
-tests/              pytest smoke tests for predict()
+tests/              pytest tests for predict(): contract, missing vs mismatch, odd inputs, determinism
 ```
 
 ## Assumptions
@@ -116,7 +240,9 @@ tests/              pytest smoke tests for predict()
 - The required degree is the lowest degree level the JD mentions.
 - Input is English plain text. PDF text extraction uses `pypdf`, so scanned PDFs without a text layer are not supported (the UI warns).
 
-## Limitations (details in CRITICAL_THINKING.md §6 and EVALUATION.md)
+## Limitations
+
+Details are in [CRITICAL_THINKING.md §6](CRITICAL_THINKING.md) and [EVALUATION.md](EVALUATION.md).
 
 1. **Accuracy ceiling.** Test macro-F1 is about 0.50, and 0.45 when both resume and JD are new. Partial vs Suitable is close to chance.
    This looks like label noise and JD-specific strictness rather than model capacity.
