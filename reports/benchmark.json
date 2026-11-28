@@ -1,0 +1,13 @@
+{
+  "platform": "Linux x86_64, Python 3.13.5, 8 CPUs",
+  "import_seconds": 0.01,
+  "cold_first_predict_seconds": 5.53,
+  "warm_calls": 324,
+  "warm_mean_seconds": 0.0681,
+  "warm_p50_seconds": 0.0479,
+  "warm_p95_seconds": 0.1068,
+  "long_resume_25k_chars_seconds": 0.339,
+  "peak_rss_mb_after_first_predict": 600.3,
+  "peak_rss_mb_end": 727.9,
+  "model_artefact_mb": 8.3
+}

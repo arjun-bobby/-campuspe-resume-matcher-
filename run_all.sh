@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce every artefact from scratch (CPU, roughly 20-25 minutes).
+# Reproduce every artefact from scratch (CPU, roughly 25 minutes).
 set -euo pipefail
 cd "$(dirname "$0")"
 python scripts/download_data.py          # raw CSVs + SHA-256 check
@@ -11,4 +11,5 @@ python scripts/train.py                  # all experiments -> reports/experiment
 python scripts/repeated_cv.py            # 5x5 grouped CV of top candidates
 python scripts/finalize.py               # models/model.joblib
 python scripts/evaluate.py               # test metrics, errors, stress test
+python scripts/benchmark.py              # latency + memory -> reports/benchmark.json
 python -m pytest -q tests/
