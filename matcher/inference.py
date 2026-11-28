@@ -20,6 +20,7 @@ Missing information vs confirmed mismatch
   person lacks a skill, only that the resume does not evidence it.
 """
 import os
+import re
 from functools import lru_cache
 
 import joblib
@@ -127,12 +128,69 @@ def _explain(art, X, label, exp, qual, matched, missing_skills, warnings):
             "information_gaps": gaps, "warnings": warnings}
 
 
+# Longest resume in the training data is ~25k characters. Longer inputs are truncated so a
+# pathological input (e.g. a 10 MB paste) cannot make one prediction take seconds.
+MAX_CHARS = 40_000
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufeff]")
+_LETTER = re.compile(r"[^\W\d_]")
+
+
+def _sanitise(text, name, warnings):
+    """Coerce any input to clean text: None -> "", bytes -> utf-8, other types -> str()."""
+    if text is None:
+        return ""
+    if isinstance(text, bytes):
+        text = text.decode("utf-8", "ignore")
+    elif not isinstance(text, str):
+        text = str(text)
+    text = _CONTROL.sub(" ", text)
+    if len(text) > MAX_CHARS:
+        warnings.append(f"{name} longer than {MAX_CHARS:,} characters; only the first {MAX_CHARS:,} were used.")
+        text = text[:MAX_CHARS]
+    letters = _LETTER.findall(text)
+    if letters and sum(c.isascii() for c in letters) / len(letters) < 0.5:
+        warnings.append(f"{name} appears to be mostly non-English; the model was trained on English text only, "
+                        "so this prediction is unreliable.")
+    return text
+
+
+def _insufficient_input(art, resume, job_description, warnings):
+    """Valid, JSON-serialisable answer when there is nothing to score (no letters in an input).
+
+    This is a rule, not a model prediction: with no evidence in the resume, nothing can be matched.
+    """
+    which = [n for n, t in (("resume", resume), ("job description", job_description)) if not _LETTER.search(t)]
+    note = f"Insufficient input: the {' and the '.join(which)} contain(s) no readable text, so no prediction was made."
+    na = {"status": "not_stated", "summary": "Not assessable: input text is empty or unreadable."}
+    return {
+        "score": 0.0,
+        "label": "Unsuitable",
+        "probabilities": {n: (1.0 if n == "Unsuitable" else 0.0) for n in art["label_names"]},
+        "matched_skills": [],
+        "missing_mandatory_requirements": [],
+        "missing_preferred_skills": [],
+        "experience_assessment": {"required_years": None, "candidate_years": None, "candidate_years_source": None, **na},
+        "qualification_assessment": {"required_degree": "not stated", "candidate_degree": "not stated", **na},
+        "explanation": {"summary": note, "top_positive_factors": [], "top_negative_factors": [],
+                        "information_gaps": [note], "warnings": warnings + [note], "confidence": "low"},
+        "input_valid": False,
+        "score_meaning": SCORE_MEANING,
+        "model": {"family": art["family"], "cv_macro_f1": art["cv_macro_f1"]},
+    }
+
+
 def predict(resume: str, job_description: str) -> dict:
-    """Score one resume against one job description. See module docstring for semantics."""
+    """Score one resume against one job description. See module docstring for semantics.
+
+    Never raises on odd input: None/non-string/huge/non-English/empty text returns a valid dict
+    with explanatory warnings. Deterministic: same input -> same output (no sampling anywhere).
+    """
     art = load_artefact()
-    resume = resume if isinstance(resume, str) else ""
-    job_description = job_description if isinstance(job_description, str) else ""
     warnings = []
+    resume = _sanitise(resume, "Resume", warnings)
+    job_description = _sanitise(job_description, "Job description", warnings)
+    if not _LETTER.search(resume) or not _LETTER.search(job_description):
+        return _insufficient_input(art, resume, job_description, warnings)
     if len(resume.split()) < 30:
         warnings.append("Resume is very short (<30 words); prediction is low-confidence.")
     if len(job_description.split()) < 15:
@@ -178,6 +236,7 @@ def predict(resume: str, job_description: str) -> dict:
         "experience_assessment": exp,
         "qualification_assessment": qual,
         "explanation": explanation,
+        "input_valid": True,
         "score_meaning": SCORE_MEANING,
         "model": {"family": art["family"], "cv_macro_f1": art["cv_macro_f1"]},
     }

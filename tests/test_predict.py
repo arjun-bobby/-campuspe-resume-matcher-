@@ -61,3 +61,48 @@ def test_degenerate_inputs():
         out = predict(r, j)
         assert out["label"] in {"Suitable", "Partially Suitable", "Unsuitable"}
         json.dumps(out)
+
+
+ODD_INPUTS = {
+    "empty": ("", ""),
+    "whitespace": ("  \n\t ", JD),
+    "garbage": ("asdkj qwe 12312 !!@@ ####", "zzzz xxx"),
+    "numbers_only": ("2019 - 2025 " * 200, JD),
+    "hindi": ("मैं एक डेटा विश्लेषक हूँ। SQL और Excel में 3 साल का अनुभव।", JD),
+    "chinese": ("数据分析师，五年经验", "招聘数据分析师"),
+    "emoji_unicode": ("🚀 Data analyst ✅ SQL, Excel — 2019 – Present \ufeff", JD),
+    "control_chars": ("\x00\x01 SQL Excel \x7f", JD),
+    "huge_resume": (GOOD * 2000, JD),           # ~1 MB of text
+    "no_sections": ("python sql excel tableau power bi dashboards reports " * 5, JD),
+    "non_string": (12345, ["not", "a", "string"]),
+    "bytes": (GOOD.encode("utf-8"), JD.encode("utf-8")),
+}
+
+
+def test_odd_inputs_never_crash():
+    for name, (r, j) in ODD_INPUTS.items():
+        out = predict(r, j)
+        assert KEYS <= set(out), name
+        assert 0 <= out["score"] <= 100, name
+        assert out["label"] in {"Suitable", "Partially Suitable", "Unsuitable"}, name
+        json.dumps(out)
+
+
+def test_insufficient_input_is_flagged():
+    for r, j in [("", JD), (GOOD, "   "), ("12345 !!!", JD), (None, None)]:
+        out = predict(r, j)
+        assert out["input_valid"] is False and out["score"] == 0.0
+        assert any("Insufficient input" in w for w in out["explanation"]["warnings"])
+
+
+def test_warnings_for_huge_and_non_english():
+    assert any("only the first" in w for w in predict(GOOD * 2000, JD)["explanation"]["warnings"])
+    assert any("non-English" in w for w in predict(ODD_INPUTS["hindi"][0], JD)["explanation"]["warnings"])
+
+
+def test_deterministic():
+    """Same input -> identical output, also when other predictions run in between."""
+    first = json.dumps(predict(GOOD, JD), sort_keys=True)
+    predict(BAD, JD)
+    for _ in range(3):
+        assert json.dumps(predict(GOOD, JD), sort_keys=True) == first
