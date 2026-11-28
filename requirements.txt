@@ -1,4 +1,4 @@
-# Python 3.13 (tested on 3.13.5). CPU-only torch wheel:
+# Requires Python 3.12+ (numpy 2.5 needs >=3.12; tested on 3.12.16 and 3.13.5). CPU-only torch wheel:
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
 sentence-transformers==6.3.0

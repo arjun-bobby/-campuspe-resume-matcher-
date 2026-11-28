@@ -12,3 +12,8 @@ data/processed/*.npy
 .pytest_cache/
 *.log
 !reports/**/*.log
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+.mypy_cache/
+*.egg-info/
