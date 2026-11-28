@@ -33,7 +33,7 @@ def main():
     for fam in ["logreg", "lightgbm", "ordinal_lgbm", "mlp_hybrid"]:
         es = sorted([e for e in exp["experiments"] if e["family"] == fam], key=lambda e: -e["macro_f1"])
         cands += es[:2]
-    cands.append(next(e for e in exp["experiments"] if e["name"] == exp["final"]["name"]))
+    cands.append(next(e for e in exp["experiments"] if e["name"] == exp["single_cv_pick"]["name"]))
     seen, results = set(), []
     for e in cands:
         if e["name"] in seen:
